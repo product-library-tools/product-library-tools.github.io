@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Library — Products, guides &amp; downloads</title>
+<meta name="description" content="File Organizer, PC Doctor and Habit Streak Tracker — downloads with guides for using each tool, how it works, and how to undo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='bold' fill='%23f5c66b' text-anchor='middle'%3EPl%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#faf8f4; --card:#ffffff; --ink:#1c2430; --ink-soft:#3d4756;
+  --muted:#6b7484; --line:#e4ded2; --line-strong:#d5cdbb;
+  --accent:#0e6b5c; --accent-dark:#0a5549; --accent-tint:#e7f1ee;
+  --amber:#b45309; --amber-tint:#fdf3e3;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(28,36,48,.05),0 8px 24px -12px rgba(28,36,48,.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:root{--pad:22px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+header{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:13px;padding-top:13px;padding-bottom:13px}
+.logo{width:46px;height:46px;border-radius:11px;background:#14213d;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:700;color:#f5c66b;letter-spacing:.2px;flex:none}
+.brand{font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:700;letter-spacing:-.2px;line-height:1.15}
+.tag{font-size:13px;color:var(--muted);letter-spacing:.2px}
+.hero{padding:72px 0 40px;max-width:780px}
+.hero h1{font-family:"Fraunces",Georgia,serif;font-size:clamp(38px,6vw,60px);font-weight:600;line-height:1.08;letter-spacing:-1px;color:var(--ink)}
+.hero p{color:var(--ink-soft);font-size:18px;line-height:1.7;max-width:640px;margin-top:20px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:34px 0 22px}
+input[type=search]{flex:1 1 220px;min-width:0;background:var(--card);border:1px solid var(--line-strong);border-radius:10px;color:var(--ink);padding:12px 16px;font-size:16px;font-family:inherit;outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=search]::placeholder{color:#9aa1ae}
+input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.pills{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;white-space:nowrap;background:transparent;border:1px solid var(--line-strong);color:var(--ink-soft);border-radius:999px;padding:8px 17px;cursor:pointer;font-size:14px;font-weight:600;font-family:inherit;transition:all .15s}
+.pill:hover{border-color:var(--ink-soft);color:var(--ink)}
+.pill.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;padding-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(28,36,48,.06),0 16px 32px -14px rgba(28,36,48,.18)}
+.card h2{font-family:"Fraunces",Georgia,serif;font-size:26px;font-weight:650;letter-spacing:-.3px;line-height:1.2}
+.cat{font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber)}
+.card p{color:var(--ink-soft);font-size:15.5px}
+.meta{font-size:14px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+.meta b{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:9px;border:1px solid var(--accent);cursor:pointer;font-size:15px;transition:background .15s}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink);background:#fff}
+section.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,4.5vw,52px);margin:30px 0;box-shadow:var(--shadow);scroll-margin-top:90px}
+section.tool h2{font-family:"Fraunces",Georgia,serif;font-size:clamp(30px,4vw,42px);font-weight:650;letter-spacing:-.6px;line-height:1.15;margin-top:6px}
+.lead{color:var(--ink-soft);font-size:17.5px;line-height:1.75;margin:16px 0 8px;max-width:760px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px;margin:16px 0 4px}
+.dl a{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line-strong);border-radius:11px;padding:12px 18px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;transition:border-color .15s,background .15s}
+.dl a small{font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.dl a:hover{border-color:var(--accent);background:var(--accent-tint)}
+h3{font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:650;margin:36px 0 12px;padding-top:26px;border-top:1px solid var(--line)}
+section.tool h3:first-of-type{border-top:0;padding-top:0}
+ul,ol{padding-left:22px;color:var(--ink-soft);max-width:800px}
+li{margin:7px 0}
+li::marker{color:var(--accent);font-weight:600}
+p.body{color:var(--ink-soft);max-width:800px;line-height:1.75}
+.cmd{display:flex;align-items:center;gap:10px;background:#1c2430;border-radius:10px;padding:10px 10px 10px 16px;margin:8px 0;overflow-x:auto;max-width:800px}
+.cmd code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:13.5px;color:#e8e4d8;white-space:nowrap;flex:1;min-width:0;overflow-x:auto}
+.cmd button{background:#2c3646;border:1px solid #3d4a5e;color:#e8e4d8;border-radius:7px;padding:6px 13px;cursor:pointer;font-weight:600;font-family:inherit;font-size:13px;flex:none;transition:background .15s}
+.cmd button:hover{background:#39465c}
+.cmdlabel{font-size:14px;font-weight:600;color:var(--ink);margin-top:16px}
+.note{border-left:3px solid var(--amber);background:var(--amber-tint);border-radius:0 10px 10px 0;padding:16px 20px;margin-top:14px;color:#5b4326;max-width:800px;line-height:1.7}
+footer{border-top:1px solid var(--line-strong);margin-top:64px;padding:36px 0 48px;color:var(--muted);font-size:15px}
+.empty{display:none;color:var(--muted);padding:20px 0}
+@media(max-width:640px){
+  :root{--pad:18px}
+  .hero{padding:40px 0 24px}
+  .hero p{font-size:16.5px}
+  .controls{margin:26px 0 20px}
+  input[type=search]{flex:1 1 100%}
+  .pills{flex:1 1 100%}
+  .card{padding:24px 20px}
+  .btns .btn{flex:1;padding:11px 10px;font-size:14.5px}
+  section.tool{padding:26px 20px}
+  .dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="logo">Pl</div>
+<div><div class="brand">Product Library</div><div class="tag">Products, guides &amp; downloads</div></div>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+<h1>Products</h1>
+<p>Products for Windows, kept here with their files and guides. Each guide covers how to use the product, how it works, and how to undo or fix things if something goes wrong.</p>
+</div>
+
+<div class="controls">
+<input type="search" id="search" placeholder="Search products..." aria-label="Search products">
+<div class="pills" id="pills">
+<button class="pill active" data-cat="All">All</button>
+<button class="pill" data-cat="Files">Files</button>
+<button class="pill" data-cat="System">System</button>
+<button class="pill" data-cat="Productivity">Productivity</button>
+</div>
+</div>
+
+<div class="grid" id="cards">
+<article class="card" data-cat="Files" data-name="file organizer sort downloads folder">
+<div class="cat">Files</div><h2>File Organizer</h2>
+<p>Sort a messy folder into clean sub-folders by file type — in one run, with a full undo.</p>
+<div class="meta"><b>Platform:</b> Windows<br><b>Needs:</b> Batch version: nothing to install. Python version: Python 3.8+</div>
+<div class="btns"><a class="btn" href="downloads/file-organizer/Sort-This-Folder.bat" download>Download</a><a class="btn ghost" href="#file-organizer">Read the guide</a></div>
+</article>
+
+<article class="card" data-cat="System" data-name="pc doctor slow computer health score cleanup">
+<div class="cat">System</div><h2>PC Doctor</h2>
+<p>Checks why your PC feels slow and explains it in plain English — with a health score out of 100.</p>
+<div class="meta"><b>Platform:</b> Windows<br><b>Needs:</b> Python 3.8+ and one library (psutil)</div>
+<div class="btns"><a class="btn" href="downloads/pc-doctor/pc_doctor.py" download>Download</a><a class="btn ghost" href="#pc-doctor">Read the guide</a></div>
+</article>
+
+<article class="card" data-cat="Productivity" data-name="habit streak tracker daily habits grace day">
+<div class="cat">Productivity</div><h2>Habit Streak Tracker</h2>
+<p>Track daily habits with a streak that forgives one missed day — so one bad day does not kill the habit.</p>
+<div class="meta"><b>Platform:</b> Windows / any Python<br><b>Needs:</b> Python 3.8+ — nothing to install</div>
+<div class="btns"><a class="btn" href="downloads/habit-streak-tracker/habit_tracker.py" download>Download</a><a class="btn ghost" href="#habit-streak-tracker">Read the guide</a></div>
+</article>
+</div>
+<p class="empty" id="empty">No product matches your search.</p>
+
+<section class="tool" id="file-organizer">
+<div class="cat">Files · Windows</div>
+<h2>File Organizer</h2>
+<p class="lead">Downloads folders fill up with photos, videos, PDFs, zip files and installers all mixed together, and finding one file means scrolling through everything. File Organizer sorts the folder in a single run — and shows you the plan before it moves anything.</p>
+<h3>Download</h3>
+<div class="dl">
+<a href="downloads/file-organizer/Sort-This-Folder.bat" download>Sort-This-Folder.bat<small>Windows, no Python needed — put it in the folder and double-click</small></a>
+<a href="downloads/file-organizer/Undo-Sort.bat" download>Undo-Sort.bat<small>Brings sorted files back out of the category folders</small></a>
+<a href="downloads/file-organizer/file_organizer.py" download>file_organizer.py<small>Python command-line version</small></a>
+<a href="downloads/file-organizer/file_organizer_gui.py" download>file_organizer_gui.py<small>Python window (GUI) version</small></a>
+<a href="downloads/file-organizer/README.md" download>README.md<small>Guide in text form</small></a>
+</div>
+<h3>Details</h3>
+<ul>
+<li>Sorts files into Images, Videos, Documents, Music, Archives, Code, Apps and Others</li>
+<li>Two versions: simple Windows batch files (no Python needed) and a Python version with a small window (GUI)</li>
+<li>Preview first — see exactly what will move before anything changes</li>
+<li>Duplicate names are never overwritten: the new file is saved as photo (1).jpg, photo (2).jpg, and so on</li>
+<li>Full undo: one command or one button brings every file from the last run back</li>
+<li>Writes a log (organizer_log.txt) of every move, so you can check what went where</li>
+</ul>
+<h3>Using it</h3>
+<ol>
+<li>Without Python: download Sort-This-Folder.bat and Undo-Sort.bat using the buttons above.</li>
+<li>Copy Sort-This-Folder.bat into the folder you want to sort, for example your Downloads folder.</li>
+<li>Double-click it. It shows a preview of what will move, then asks for confirmation. Press Y to sort, or N to cancel — nothing moves until you press Y.</li>
+<li>To undo, copy Undo-Sort.bat into the same folder and double-click it. It asks before each category folder, then moves the files back out.</li>
+<li>Python way: download the Python files above, then run the commands below. No packages to install — it uses only the Python standard library.</li>
+<li>For the window version, run the GUI command below, choose a folder, and press Organize. Press Undo Last Run to reverse the last sort.</li>
+</ol>
+<div class="cmdlabel">Organize the Downloads folder</div><div class="cmd"><code>python file_organizer.py</code><button>Copy</button></div>
+<div class="cmdlabel">Organize a different folder</div><div class="cmd"><code>python file_organizer.py "C:\Users\You\Documents"</code><button>Copy</button></div>
+<div class="cmdlabel">Preview only — move nothing (dry-run)</div><div class="cmd"><code>python file_organizer.py --dry-run</code><button>Copy</button></div>
+<div class="cmdlabel">Undo the last run</div><div class="cmd"><code>python file_organizer.py --undo</code><button>Copy</button></div>
+<div class="cmdlabel">Preview an undo first</div><div class="cmd"><code>python file_organizer.py --undo --dry-run</code><button>Copy</button></div>
+<div class="cmdlabel">Open the window (GUI) version</div><div class="cmd"><code>python file_organizer_gui.py</code><button>Copy</button></div>
+<h3>How it works</h3>
+<p class="body">The tool looks at the files sitting in the top level of the folder (it does not go inside sub-folders) and checks each file's extension — .jpg, .pdf, .mp4 and so on. Each extension belongs to a category, so the tool creates that category folder if needed and moves the file into it. Before moving, it removes its own files from the list, so it never sorts itself. If a file with the same name is already in the target folder, it finds the next free name — photo (1).jpg, photo (2).jpg — instead of overwriting. If a file is open in another program and cannot be moved, it is skipped and the rest continue. Every move is written to organizer_log.txt, and that log is what makes an exact undo possible: undo reads the last run from the log and moves those files back in reverse order.</p>
+<h3>Undo</h3>
+<div class="note">Sorted the wrong folder? Nothing is lost. With the batch version, run Undo-Sort.bat in that folder — it asks before each category and moves the files back out, then removes the empty folders. With the Python version, run python file_organizer.py --undo (or press Undo Last Run in the window): it reads organizer_log.txt and returns exactly the files from the last run. Running undo twice is safe — the second time it simply says there is nothing to undo. If a file was deleted from its category folder in between, undo skips it and restores the rest. Tip: before sorting a folder you care about, run the preview (dry-run) first and read the plan.</div>
+<h3>Notes</h3>
+<ul>
+<li>Never overwrites an existing file — duplicates get a numbered name</li>
+<li>Preview / dry-run mode moves nothing; you approve the plan first</li>
+<li>Skips incomplete downloads (.crdownload, .part, .tmp) so a half-downloaded file is never touched</li>
+<li>Warns you if the folder looks like a code project (package.json or .git), because sorting could break the project</li>
+<li>Only sorts the top level of the folder — sub-folders are left alone</li>
+<li>Every move is logged, so the last run can always be reversed</li>
+</ul>
+</section>
+
+<section class="tool" id="pc-doctor">
+<div class="cat">System · Windows</div>
+<h2>PC Doctor</h2>
+<p class="lead">When a PC slows down, Windows only shows numbers like CPU 90% and RAM 85%. Most people do not know what those numbers mean, and they are scared to delete files because they do not know what is safe. PC Doctor checks the machine and explains each problem in simple words, then suggests only safe cleanup.</p>
+<h3>Download</h3>
+<div class="dl">
+<a href="downloads/pc-doctor/pc_doctor.py" download>pc_doctor.py<small>The tool — one Python file</small></a>
+<a href="downloads/pc-doctor/requirements.txt" download>requirements.txt<small>The one library it needs (psutil)</small></a>
+<a href="downloads/pc-doctor/README.md" download>README.md<small>Guide in text form</small></a>
+</div>
+<h3>Details</h3>
+<ul>
+<li>Checks CPU, RAM, disk, battery and uptime in one run</li>
+<li>Gives a Health Score from 0 to 100, with clear rules for every point deducted</li>
+<li>Explains each problem in plain English — for example, if RAM is 85% full it tells you to close extra Chrome tabs</li>
+<li>Shows the top 5 processes by RAM use, so you can see what is eating memory</li>
+<li>Checks temp-file size and can clean only safe temp files, after asking you first</li>
+<li>Can save a full report to pc_report.txt to share or compare later</li>
+</ul>
+<h3>Using it</h3>
+<ol>
+<li>Download pc_doctor.py and requirements.txt using the buttons above, and keep them in the same folder.</li>
+<li>Open a terminal in that folder and install the one library it needs with the first command below.</li>
+<li>Run the health check with the second command and read the plain-English result.</li>
+<li>To clean temp files safely, first run the dry-run command to see exactly what would be deleted — it deletes nothing.</li>
+<li>If the list looks fine, run the clean command. It asks y/n before deleting anything.</li>
+<li>Want a copy of the result? Run the report command and open pc_report.txt.</li>
+</ol>
+<div class="cmdlabel">Install the one library it needs</div><div class="cmd"><code>pip install -r requirements.txt</code><button>Copy</button></div>
+<div class="cmdlabel">Run the health check</div><div class="cmd"><code>python pc_doctor.py</code><button>Copy</button></div>
+<div class="cmdlabel">Preview temp cleanup — deletes nothing</div><div class="cmd"><code>python pc_doctor.py --clean --dry-run</code><button>Copy</button></div>
+<div class="cmdlabel">Clean safe temp files (asks first)</div><div class="cmd"><code>python pc_doctor.py --clean</code><button>Copy</button></div>
+<div class="cmdlabel">Save a report to pc_report.txt</div><div class="cmd"><code>python pc_doctor.py --report</code><button>Copy</button></div>
+<h3>How it works</h3>
+<p class="body">PC Doctor uses the psutil library to read live system data: CPU load, RAM use, disk space, battery state, how long the PC has been on, and which processes use the most memory. The Health Score starts at 100 and loses points by fixed, published rules — RAM above 85% loses 25 points (above 70% loses 15), CPU above 80% loses 20 (above 60% loses 10), disk above 90% full loses 25 (above 80% loses 15), temp files above 1 GB lose 10 (above 500 MB lose 5), and uptime above 72 hours loses 5. The score is a simple guide; the plain-English lines under it are the real answer. In a real test run the tool scored 75/100 because RAM was 92% full, while CPU, disk and temp files were all fine.</p>
+<h3>Undo</h3>
+<div class="note">PC Doctor never deletes personal files, so there is nothing to undo from a normal check — checking changes nothing on your PC. The only deleting it can do is temp files, and only when you run --clean and answer yes. Temp files are throwaway files Windows and apps recreate as needed, so cleaning them is safe and does not need an undo. Still unsure? Always run --clean --dry-run first: it lists what would be deleted without deleting anything, and you decide after reading the list. If you press Enter without typing y, the tool treats it as no and deletes nothing.</div>
+<h3>Notes</h3>
+<ul>
+<li>A normal check is read-only — it changes nothing on your PC</li>
+<li>Cleanup touches only the temp folder, never personal files or documents</li>
+<li>Always asks for confirmation before deleting, and no answer means no</li>
+<li>Dry-run mode shows the exact deletion list first</li>
+<li>Files Windows is currently using are skipped, not forced</li>
+<li>Works on desktops too — if there is no battery, that check is simply skipped</li>
+</ul>
+</section>
+
+<section class="tool" id="habit-streak-tracker">
+<div class="cat">Productivity · Windows / any Python</div>
+<h2>Habit Streak Tracker</h2>
+<p class="lead">Habits die because you cannot see progress. You do something for a few days, miss one day, it feels like failure, and you quit. Habit Streak Tracker shows your streak plainly and forgives one missed day, so a single miss does not wipe out the work.</p>
+<h3>Download</h3>
+<div class="dl">
+<a href="downloads/habit-streak-tracker/habit_tracker.py" download>habit_tracker.py<small>Single file — save it and run with Python</small></a>
+<a href="downloads/habit-streak-tracker/README.md" download>README.md<small>Guide in text form</small></a>
+</div>
+<h3>Details</h3>
+<ul>
+<li>Add habits and mark them done for today with one short command</li>
+<li>Shows the current streak and the longest streak for every habit</li>
+<li>One grace day: a single missed day neither breaks the streak nor adds to it</li>
+<li>Last-7-days summary, so the week is visible at a glance</li>
+<li>Everything is saved in habits.json on your own machine — no account, no server</li>
+<li>Marking the same habit twice in one day is safe; the second time does nothing</li>
+</ul>
+<h3>Using it</h3>
+<ol>
+<li>Download habit_tracker.py using the button above. Python 3.8 or newer is the only requirement — there is nothing to install.</li>
+<li>Add your first habit with the add command below, for example Reading.</li>
+<li>Each day, after you finish the habit, mark it done with the done command.</li>
+<li>Run the list command any time to see every habit with its current and longest streak.</li>
+<li>Run the week command to see how the last 7 days went.</li>
+<li>Your data stays in habits.json next to the script, so your streak is still there when you open the tool again.</li>
+</ol>
+<div class="cmdlabel">Add a habit</div><div class="cmd"><code>python habit_tracker.py add "Reading"</code><button>Copy</button></div>
+<div class="cmdlabel">Mark today as done</div><div class="cmd"><code>python habit_tracker.py done "Reading"</code><button>Copy</button></div>
+<div class="cmdlabel">See all habits and streaks</div><div class="cmd"><code>python habit_tracker.py list</code><button>Copy</button></div>
+<div class="cmdlabel">See the last 7 days</div><div class="cmd"><code>python habit_tracker.py week</code><button>Copy</button></div>
+<h3>How it works</h3>
+<p class="body">Every completed day is stored as a date in habits.json. To count the current streak, the tool counts backwards from today — or from yesterday if today is not done yet, because today not done yet is not the same as today missed. One missed day is a grace day: it does not break the streak and does not add to it. Two missed days in a row end the streak. The longest streak is the best run in your history, counted with the same rule so the two numbers never disagree. Example: Reading done on 9, 10, 11, 13, 14 and 15 November, with the 12th missed as the grace day, gives a current streak of 6 days.</p>
+<h3>Undo</h3>
+<div class="note">Made a mistake? Your data is a plain text file you fully own: open habits.json in any text editor, remove the wrong date from that habit's list, and save — the streaks recalculate from the dates on the next run. Want a backup before editing? Copy habits.json to habits-backup.json first; to restore, copy it back. Marked a habit done by accident today? Remove today's date the same way. Typing a habit name that does not exist is also safe — the tool prints a plain error instead of crashing or changing anything.</div>
+<h3>Notes</h3>
+<ul>
+<li>Data lives only on your machine in habits.json — no account, no cloud, no tracking</li>
+<li>Plain JSON format: you can open, read, back up and fix your data yourself</li>
+<li>Duplicate marks for the same day are ignored, so data never fills with repeats</li>
+<li>Unknown habit names give a clear error and change nothing</li>
+<li>Standard library only — nothing extra to install or trust</li>
+</ul>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>Product Library — last updated 29 December 2026.</p>
+</div></footer>
+
+<script>
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
+let cat='All';
+function filter(){const q=search.value.toLowerCase();let shown=0;cards.forEach(c=>{const ok=(cat==='All'||c.dataset.cat===cat)&&c.dataset.name.includes(q);c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
+search.addEventListener('input',filter);
+document.getElementById('pills').addEventListener('click',e=>{if(!e.target.dataset.cat)return;cat=e.target.dataset.cat;document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active',p===e.target));filter()});
+document.querySelectorAll('.cmd button').forEach(b=>b.addEventListener('click',async()=>{const code=b.parentElement.querySelector('code').textContent;try{await navigator.clipboard.writeText(code);b.textContent='Copied'}catch(e){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',1600)}));
+</script>
+</body>
+</html>
