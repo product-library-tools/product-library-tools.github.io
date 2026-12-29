@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line-strong);margin-top:64px;padding:36px 0 48
 <main class="wrap">
 <div class="hero">
 <h1>Products</h1>
-<p>Products for Windows, kept here with their files and guides. Each guide covers how to use the product, how it works, and how to undo or fix things if something goes wrong.</p>
+<p>Products and guides, kept here with their files and guides. Each guide covers how to use the product, how it works, and how to undo or fix things if something goes wrong.</p>
 </div>
 
 <div class="controls">
@@ -108,6 +108,7 @@ footer{border-top:1px solid var(--line-strong);margin-top:64px;padding:36px 0 48
 <button class="pill" data-cat="Files">Files</button>
 <button class="pill" data-cat="System">System</button>
 <button class="pill" data-cat="Productivity">Productivity</button>
+<button class="pill" data-cat="Video">Video</button>
 </div>
 </div>
 
@@ -131,6 +132,12 @@ footer{border-top:1px solid var(--line-strong);margin-top:64px;padding:36px 0 48
 <p>Track daily habits with a streak that forgives one missed day — so one bad day does not kill the habit.</p>
 <div class="meta"><b>Platform:</b> Windows / any Python<br><b>Needs:</b> Python 3.8+ — nothing to install</div>
 <div class="btns"><a class="btn" href="downloads/habit-streak-tracker/habit_tracker.py" download>Download</a><a class="btn ghost" href="#habit-streak-tracker">Read the guide</a></div>
+</article>
+<article class="card" data-cat="Video" data-name="ai animation video prd gemini task mode animated short guide">
+<div class="cat">Video</div><h2>AI Animation Video — Master PRD</h2>
+<p>A ready-to-use production document that turns a script into a finished vertical animated video with Gemini Task mode.</p>
+<div class="meta"><b>Platform:</b> Gemini (Task mode) + ChatGPT<br><b>Needs:</b> A script, and a voice-over if you have one</div>
+<div class="btns"><a class="btn" href="downloads/ai-animation-prd/MASTER-PRD-AI-Animation-Video.pdf" download>Download</a><a class="btn ghost" href="#ai-animation-prd">Read the guide</a></div>
 </article>
 </div>
 <p class="empty" id="empty">No product matches your search.</p>
@@ -277,11 +284,38 @@ footer{border-top:1px solid var(--line-strong);margin-top:64px;padding:36px 0 48
 <li>Unknown habit names give a clear error and change nothing</li>
 <li>Standard library only — nothing extra to install or trust</li>
 </ul>
+<section class="tool" id="ai-animation-prd">
+<div class="cat">Video · Guide</div>
+<h2>AI Animation Video — Master PRD</h2>
+<p class="lead">Making an animated short with AI usually fails in the same places: characters change between scenes, captions do not match the voice, text gets cut off at the edges. This document fixes those rules in advance, so Gemini builds the video the same way every time.</p>
+<h3>Download</h3>
+<div class="dl">
+<a href="downloads/ai-animation-prd/MASTER-PRD-AI-Animation-Video.pdf" download>MASTER-PRD-AI-Animation-Video.pdf<small>The full production document, 3 pages</small></a>
+</div>
+<h3>Using it</h3>
+<ul>
+<li>Ask ChatGPT for your story script using the prompt on the last page of the document</li>
+<li>Open Gemini and select Task mode</li>
+<li>Give Gemini the full document, paste your script under INPUT, and choose a style — A flat cut-out story, B voxel town, or C explainer character</li>
+<li>Check the character sheet and scene plan Gemini replies with, then answer APPROVED</li>
+<li>Review the finished video against the quality checklist in the document</li>
+</ul>
+<h3>How it works</h3>
+<p class="body">The document works as a contract. It fixes the format first — 9:16, 1080 by 1920, safe margins so faces and text are never cut off, and a hook in the first 2 seconds. It then locks one visual style, makes Gemini write a character sheet before animating so characters stay identical in every scene, and sets scene rules: one idea per scene, 2 to 4 seconds each, and every scene shows what the narration says at that moment. Captions must match the script word for word and follow the voice timing. Nothing is built until you approve the scene plan, so mistakes are caught on paper instead of after rendering.</p>
+<h3>Undo</h3>
+<div class="note">Nothing here changes your files or accounts, so there is nothing to undo. If a run comes out wrong, do not start over — point to the exact scene and second, ask for that one fix, and keep the rest. Results can differ between runs and accounts, so expect one or two rounds of corrections. If Gemini cannot export a video in your account, the document tells it to say so clearly and offer a self-contained HTML animation you can screen-record instead.</div>
+<h3>Notes</h3>
+<ul>
+<li>Works for 30 to 45 second vertical videos in Hinglish</li>
+<li>Characters are original — no copied cartoon, film character or brand</li>
+<li>Voice-over stays the main audio; its speed is never changed</li>
+<li>No background music is added unless you ask for it</li>
+</ul>
 </section>
 </main>
 
 <footer><div class="wrap">
-<p>Product Library — last updated 29 December 2026.</p>
+<p>Product Library — last updated 30 December 2026.</p>
 </div></footer>
 
 <script>
